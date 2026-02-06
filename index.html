@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For Babita 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Garamond, serif;
+            background: url("babita.jpg") no-repeat center center fixed;
+            background-size: cover;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(0,0,0,0.55);
+            min-height: 100vh;
+            padding-top: 100px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 48px;
+        }
+
+        p {
+            font-size: 24px;
+        }
+
+        button {
+            font-size: 22px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 20px;
+        }
+
+        #yes {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        #yes:hover {
+            transform: scale(1.1);
+        }
+
+        #no {
+            background: #444;
+            color: white;
+            position: absolute;
+        }
+
+        .heart {
+            position: fixed;
+            color: pink;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% {transform: translateY(0); opacity:1;}
+            100% {transform: translateY(-800px); opacity:0;}
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Babita 💖</h1>
+    <p>Will you be my Valentine? 🌹</p>
+
+    <button id="yes">YES 💕</button>
+    <button id="no">NO 🙈</button>
+</div>
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let noCount = 0;
+let yesSize = 1;
+
+document.getElementById("yes").onclick = function(){
+    document.getElementById("music").play();
+
+    document.querySelector(".container").innerHTML = `
+        <h1>ILL KEEP YOU HAPPILY FOREVER AND EVER,<br> TILL DEATH DO US APART 💞</h1>
+        <p>I love you Babita ❤️</p>
+    `;
+
+    confetti();
+};
+
+document.getElementById("no").onclick = function(){
+    noCount++;
+
+    document.getElementById("music").play();
+
+    if(noCount >= 5){
+        runaway();
+    }
+
+    yesSize += 0.2;
+    document.getElementById("yes").style.transform = `scale(${yesSize})`;
+};
+
+function runaway(){
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    document.getElementById("no").style.left = x + "px";
+    document.getElementById("no").style.top = y + "px";
+}
+
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+function confetti(){
+    for(let i=0;i<150;i++){
+        let c = document.createElement("div");
+        c.innerHTML = "🎉";
+        c.style.position="fixed";
+        c.style.left=Math.random()*100+"vw";
+        c.style.top="-10px";
+        c.style.fontSize="20px";
+        c.style.animation="fall 3s linear";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    }
+}
+
+</script>
+
+</body>
+</html>
